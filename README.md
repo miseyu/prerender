@@ -24,6 +24,24 @@ server.start();
 curl http://localhost:3000/render?url=https://www.example.com/
 ```
 
+##### run with Docker:
+
+```bash
+docker build -t prerender .
+docker run --rm -p 3000:3000 prerender
+```
+
+The Docker image starts [server.js](server.js) directly and exposes port `3000`.
+By default it sets `EXTRA_CHROME_FLAGS=--no-sandbox,--disable-dev-shm-usage`, which is typically required when Chrome runs inside a container.
+
+If you need to override the Chrome flags:
+
+```bash
+docker run --rm -p 3000:3000 \
+    -e EXTRA_CHROME_FLAGS=--no-sandbox,--disable-dev-shm-usage,--disable-setuid-sandbox \
+    prerender
+```
+
 ## Use Cases
 
 The Prerender server can be used in conjunction with [our Prerender.io middleware](#middleware) in order to serve the prerendered HTML of your javascript website to search engines (Google, Bing, etc) and social networks (Facebook, Twitter, etc) for SEO. We run the Prerender server at scale for SEO needs at [https://prerender.io/](https://prerender.io/).

@@ -1,7 +1,13 @@
 #!/usr/bin/env node
 var prerender = require('./lib');
 
-var server = prerender();
+var extraChromeFlags = process.env.EXTRA_CHROME_FLAGS
+	? process.env.EXTRA_CHROME_FLAGS.split(',')
+			.map((flag) => flag.trim())
+			.filter(Boolean)
+	: undefined;
+
+var server = prerender({ extraChromeFlags: extraChromeFlags });
 
 server.use(prerender.sendPrerenderHeader());
 server.use(prerender.browserForceRestart());
